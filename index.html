@@ -14,6 +14,17 @@ p.s{color:#c9ccd2;font-size:15px;margin-bottom:14px}
 .dica{color:#9aa0a8;font-size:13px;margin:8px 0 18px}
 .pr{font-size:15px;color:#c9ccd2;margin:6px 0 14px}.pr b{color:#fff}
 #wiapy_upsell{margin-top:6px}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9000;padding:14px}
+#pop .bx{background:#111318;border:3px solid #FFC20E;border-radius:20px;max-width:400px;width:100%;padding:22px 18px;position:relative}
+#pop h2{font-size:28px;font-weight:900;color:#FFC20E;margin-bottom:4px}#pop .t{color:#d6d9de;font-size:15px;margin-bottom:12px}
+.rw{position:relative;width:270px;height:270px;margin:4px auto 14px}
+.rw .ar{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid #fff;z-index:2;filter:drop-shadow(0 3px 3px #000)}
+#wh{width:270px;height:270px;border-radius:50%;border:6px solid #FFC20E;transition:transform 4.2s cubic-bezier(.12,.7,.12,1);position:relative;overflow:hidden;
+background:conic-gradient(#e2362f 0 45deg,#1c1f26 45deg 90deg,#18a94a 90deg 135deg,#1c1f26 135deg 180deg,#FFC20E 180deg 225deg,#1c1f26 225deg 270deg,#2f6fe0 270deg 315deg,#1c1f26 315deg 360deg)}
+#wh span{position:absolute;left:50%;top:50%;width:120px;margin-left:0;transform-origin:0 0;font:900 13px system-ui;color:#fff;text-align:center}
+.spin{background:#FFC20E;color:#111;border:0;border-radius:12px;font:900 19px system-ui;padding:16px 22px;width:100%;cursor:pointer}
+#ganhou{display:none}#ganhou .p{margin:4px 0 12px}#ganhou .p s{color:#8a8f98}#ganhou .p b{display:block;font-size:40px;color:#FFC20E;font-weight:900}
+#fx{position:absolute;top:8px;right:12px;background:none;border:0;color:#888;font-size:24px;cursor:pointer}
 </style></head><body><div class="w">
 <div class="ok">✓ Compra aprovada</div>
 <h1>Espere! Antes de acessar, <span>assista esse vídeo</span></h1>
@@ -27,12 +38,47 @@ initWiapyUpsell({
     linkUrl: "https://pay.wiapy.com/checkout/6b2a1ce9e61a5a6506eac9d7",
     linkText: "SIM, EU QUERO O ATALHO DO DEFEITO",
     styles: { backgroundColor: "#00d769", hoverBackgroundColor: "#00b85a", fontSize: "17px", borderRadius: "10px" },
-    refusalLinkUrl: "downsell.html",
+    refusalLinkUrl: "#sair",
     refusalLinkText: "Não, obrigado. Quero ir para o meu acesso",
     refusalLinkColor: "#9aa0a8"
 });
 const v=document.getElementById('vd'),s=document.getElementById('som');
 s.onclick=()=>{v.currentTime=0;v.muted=false;v.play();s.remove()};
 v.onclick=()=>{if(!s.isConnected){v.paused?v.play():v.pause()}};
+</script>
+<div id="pop"><div class="bx"><button id="fx" aria-label="Fechar">×</button>
+<div id="roda"><h2>EI, ESPERA AÍ! ✋</h2><p class="t">Antes de sair, gira a roleta e ganha um desconto no Atalho do Defeito.</p>
+<div class="rw"><div class="ar"></div><div id="wh">
+<span style="transform:rotate(-67.5deg) translate(18px,-7px)">10% OFF</span><span style="transform:rotate(-22.5deg) translate(18px,-7px)">20% OFF</span>
+<span style="transform:rotate(22.5deg) translate(18px,-7px)">R$ 30 OFF</span><span style="transform:rotate(67.5deg) translate(18px,-7px)">TENTE DE NOVO</span>
+<span style="transform:rotate(112.5deg) translate(18px,-7px)">5% OFF</span><span style="transform:rotate(157.5deg) translate(18px,-7px)">BRINDE</span>
+<span style="transform:rotate(202.5deg) translate(18px,-7px)">15% OFF</span><span style="transform:rotate(247.5deg) translate(18px,-7px)">NADA</span></div></div>
+<button class="spin" id="gira">🎯 GIRAR A ROLETA</button></div>
+<div id="ganhou"><h2>VOCÊ GANHOU R$ 30 OFF! 🎉</h2><p class="t">O Atalho do Defeito completo, por um valor menor. Só agora, nesta tela.</p>
+<div class="p"><s>De R$ 74,90</s><b>R$ 44,90</b><small style="color:#c9ccd2">pagamento único</small></div>
+<div id="wiapy_down"></div></div>
+</div></div>
+<script>
+initWiapyUpsell({
+    elementId: "wiapy_down",
+    linkUrl: "https://pay.wiapy.com/checkout/6b2a1ca8db07bd506f04ce0f",
+    linkText: "PEGAR MEU DESCONTO: R$ 44,90",
+    styles: { backgroundColor: "#00d769", hoverBackgroundColor: "#00b85a", fontSize: "17px", borderRadius: "10px" },
+    refusalLinkUrl: "https://wiapy.com/login",
+    refusalLinkText: "Não, obrigado. Quero ir para o meu acesso",
+    refusalLinkColor: "#9aa0a8"
+});
+(function(){
+ const pop=document.getElementById('pop');let vis=false,used=false;
+ function abre(){if(vis)return;vis=true;used=true;pop.style.display='flex';if(!v.paused)v.pause()}
+ document.getElementById('fx').onclick=()=>{pop.style.display='none';vis=false};
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#sair'){e.preventDefault();abre()}},true);
+ document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<10&&!used)abre()});
+ history.pushState({u:1},'',location.href);window.addEventListener('popstate',()=>{if(!used){abre();history.pushState({u:1},'',location.href)}});
+ document.getElementById('gira').onclick=function(){this.disabled=true;
+  // fatia "R$ 30 OFF" = 0-45deg... ponteiro no topo: girar para o centro da fatia de 90-135 => R$ 30 OFF fica em 22.5deg? alinhado abaixo
+  document.getElementById('wh').style.transform='rotate('+(360*6-112.5)+'deg)';
+  setTimeout(()=>{document.getElementById('roda').style.display='none';document.getElementById('ganhou').style.display='block'},4500)};
+})();
 </script>
 </div></body></html>
