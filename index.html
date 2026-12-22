@@ -47,14 +47,14 @@ s.onclick=()=>{v.currentTime=0;v.muted=false;v.play();s.remove()};
 v.onclick=()=>{if(!s.isConnected){v.paused?v.play():v.pause()}};
 </script>
 <div id="pop"><div class="bx"><button id="fx" aria-label="Fechar">×</button>
-<div id="roda"><h2>EI, ESPERA AÍ! ✋</h2><p class="t">Antes de sair, gira a roleta e ganha um desconto no Atalho do Defeito.</p>
+<div id="roda"><h2>🔒 OFERTA EXCLUSIVA DESBLOQUEADA</h2><p class="t">Como cliente da Biblioteca, você liberou um giro na roleta. Gire e veja a condição exclusiva do Atalho do Defeito.</p>
 <div class="rw"><div class="ar"></div><div id="wh">
 <span style="transform:rotate(-67.5deg) translate(18px,-7px)">10% OFF</span><span style="transform:rotate(-22.5deg) translate(18px,-7px)">20% OFF</span>
 <span style="transform:rotate(22.5deg) translate(18px,-7px)">R$ 30 OFF</span><span style="transform:rotate(67.5deg) translate(18px,-7px)">TENTE DE NOVO</span>
 <span style="transform:rotate(112.5deg) translate(18px,-7px)">5% OFF</span><span style="transform:rotate(157.5deg) translate(18px,-7px)">BRINDE</span>
 <span style="transform:rotate(202.5deg) translate(18px,-7px)">15% OFF</span><span style="transform:rotate(247.5deg) translate(18px,-7px)">NADA</span></div></div>
 <button class="spin" id="gira">🎯 GIRAR A ROLETA</button></div>
-<div id="ganhou"><h2>VOCÊ GANHOU R$ 30 OFF! 🎉</h2><p class="t">O Atalho do Defeito completo, por um valor menor. Só agora, nesta tela.</p>
+<div id="ganhou"><h2>PARABÉNS! R$ 30 OFF LIBERADO 🎉</h2><p class="t">Condição exclusiva para clientes da Biblioteca. Vale só aqui, nesta tela.</p>
 <div class="p"><s>De R$ 74,90</s><b>R$ 44,90</b><small style="color:#c9ccd2">pagamento único</small></div>
 <div id="wiapy_down"></div></div>
 </div></div>
@@ -62,7 +62,7 @@ v.onclick=()=>{if(!s.isConnected){v.paused?v.play():v.pause()}};
 initWiapyUpsell({
     elementId: "wiapy_down",
     linkUrl: "https://pay.wiapy.com/checkout/6b2a1ca8db07bd506f04ce0f",
-    linkText: "PEGAR MEU DESCONTO: R$ 44,90",
+    linkText: "RESGATAR MINHA OFERTA EXCLUSIVA",
     styles: { backgroundColor: "#00d769", hoverBackgroundColor: "#00b85a", fontSize: "17px", borderRadius: "10px" },
     refusalLinkUrl: "https://wiapy.com/login",
     refusalLinkText: "Não, obrigado. Quero ir para o meu acesso",
@@ -71,6 +71,7 @@ initWiapyUpsell({
 (function(){
  const pop=document.getElementById('pop');let vis=false,used=false;
  function abre(){if(vis)return;vis=true;used=true;pop.style.display='flex';if(!v.paused)v.pause()}
+ if(location.hash==='#roleta')setTimeout(abre,600);
  document.getElementById('fx').onclick=()=>{pop.style.display='none';vis=false};
  document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#sair'){e.preventDefault();abre()}},true);
  document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<10&&!used)abre()});
